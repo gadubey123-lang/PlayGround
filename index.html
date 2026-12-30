@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a16" />
+  <title>LAST LIGHT — The Long Night</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✳</div><div><strong>LAST LIGHT</strong><span>THE LONG NIGHT</span></div></div>
+      <div class="day-card"><span class="tiny-label">DAY</span><strong id="day-number">01</strong><i></i><span id="clock">08:00 AM</span></div>
+      <div class="objective"><span class="objective-dot"></span><div><span class="tiny-label">YOUR OBJECTIVE</span><strong id="objective">Find supplies. Stay alive.</strong></div></div>
+      <button class="icon-btn" id="sound-toggle" aria-label="Toggle sound">♫</button>
+      <button class="icon-btn" id="help-toggle" aria-label="Show controls">?</button>
+    </header>
+    <section class="status-panel glass">
+      <div class="player-chip"><div class="portrait">✦</div><div><span class="tiny-label">SURVIVOR</span><strong>RANGER</strong></div></div>
+      <div class="meter"><div class="meter-head"><span>HEALTH</span><b id="health-value">100</b></div><div class="track"><i id="health-bar" class="health-fill"></i></div></div>
+      <div class="meter"><div class="meter-head"><span>STAMINA</span><b id="stamina-value">100</b></div><div class="track"><i id="stamina-bar" class="stamina-fill"></i></div></div>
+      <div class="inventory"><div class="inventory-icon">⌁</div><div><span class="tiny-label">SUPPLIES</span><strong id="supply-count">0 <small>/ 8</small></strong></div></div>
+    </section>
+    <div class="world-label town-label"><span class="label-pin">⌂</span><span id="location-name">PINEHAVEN</span><i>SAFE ZONE</i></div>
+    <div class="threat" id="threat"><span class="threat-pulse"></span><span>THREAT NEARBY</span></div>
+    <div class="toast" id="toast"></div>
+    <div class="center-message" id="center-message"><span class="overline">THE OUTBREAK · DAY 01</span><h1>THE WORLD<br><em>WENT QUIET.</em></h1><p>Three towns. One last chance. Keep the people safe.</p><button id="begin-btn">ENTER THE WILDS <span>→</span></button><div class="intro-tip">WASD to move <b>·</b> SPACE to strike <b>·</b> E to scavenge</div></div>
+    <div class="help-card glass" id="help-card"><button class="close-help" id="close-help">×</button><span class="tiny-label">FIELD GUIDE</span><h2>Make it to morning.</h2><p>Scavenge supply crates and bring them back to the people. The dead come out after dark.</p><div class="key-row"><kbd>W A S D</kbd><span>Move around</span></div><div class="key-row"><kbd>SPACE</kbd><span>Strike nearby infected</span></div><div class="key-row"><kbd>E</kbd><span>Scavenge supplies</span></div><div class="key-row"><kbd>SHIFT</kbd><span>Sprint (uses stamina)</span></div><div class="guide-note">Stay close to the town lights. Your neighbors are counting on you.</div></div>
+    <div class="bottom-left"><span class="live-dot"></span><span id="status-text">SETTLEMENT SECURE</span><span class="sep">/</span><span id="nearby-text">NO INFECTED DETECTED</span></div>
+    <div class="bottom-right"><span>FIELD NOTES</span><b id="survivor-count">3</b><span>NEIGHBORS</span><span class="sep">·</span><b id="animal-count">4</b><span>WILDLIFE</span></div>
+    <div class="mobile-controls" id="mobile-controls"><div class="stick-zone" id="stick-zone"><div class="stick" id="stick"></div></div><div class="mobile-actions"><button id="mobile-scavenge">E<small>SEARCH</small></button><button id="mobile-attack" class="attack-control">✦<small>STRIKE</small></button></div></div>
+    <div class="game-over" id="game-over"><span class="overline">DAY <b id="final-day">01</b> · SURVIVAL LOG</span><h2 id="end-title">THE LIGHTS<br>WENT OUT.</h2><p id="end-copy">The town will remember your courage.</p><button id="restart-btn">TRY AGAIN <span>↻</span></button></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
