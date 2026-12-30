@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17251f">
+  <title>Kingdoms of Alderfall</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Alderfall home"><span class="brand-mark">✦</span><span><b>ALDERFALL</b><small>THE BORDERLANDS</small></span></a>
+      <div class="realm-title"><span class="eyebrow">YOUR REALM</span><strong>Kingdom of Alderfall</strong></div>
+      <div class="season"><span class="sun-icon">☀</span><div><strong id="season-name">Early Spring</strong><small id="day-label">Year 1 · Day 1</small></div></div>
+      <button class="icon-button" id="sound-toggle" aria-label="Toggle sound" title="Toggle sound">♫</button>
+      <button class="icon-button settings-button" id="help-button" aria-label="How to play" title="How to play">?</button>
+    </header>
+    <main class="layout">
+      <section class="world-column">
+        <div class="resource-bar" id="resource-bar" aria-label="Kingdom resources"></div>
+        <div class="map-frame">
+          <div class="map-heading"><div><span class="eyebrow">THE ALDER VALLEY</span><h1>A new chapter begins</h1></div><div class="map-tools"><span class="live-dot"></span><span id="status-text">Peaceful</span><button id="map-zoom" class="mini-button" title="Toggle map scale">↗</button></div></div>
+          <div class="map-wrap"><canvas id="world-map" aria-label="Kingdom map. Select a tile to build."></canvas><div class="map-hint" id="map-hint">Choose a building, then select a clearing</div></div>
+          <div class="map-legend"><span><i class="legend-dot home-dot"></i>Your lands</span><span><i class="legend-dot ally-dot"></i>Neighbor</span><span><i class="legend-dot enemy-dot"></i>Enemy territory</span><span class="legend-spacer"></span><span class="coord" id="map-coord">—</span></div>
+        </div>
+        <div class="lower-grid">
+          <section class="panel build-panel"><div class="panel-head"><div><span class="eyebrow">SHAPE YOUR REALM</span><h2>Build</h2></div><span class="build-count" id="build-count">0 / 20</span></div><div class="build-grid" id="build-grid"></div><div class="build-footer"><span id="build-description">Select a structure to begin.</span><button class="cancel-link" id="cancel-build">Cancel</button></div></section>
+          <section class="panel council-panel"><div class="panel-head"><div><span class="eyebrow">YOUR COURT</span><h2>Royal council</h2></div><span class="council-seal">♜</span></div><div class="council-actions"><button class="council-action" id="trade-button"><span class="action-icon trade-icon">⇄</span><span><b>Open trade</b><small>Exchange goods with a neighbor</small></span><span class="action-arrow">›</span></button><button class="council-action" id="diplomacy-button"><span class="action-icon diplo-icon">✉</span><span><b>Send an envoy</b><small>Improve relations with a neighbor</small></span><span class="action-arrow">›</span></button><button class="council-action" id="train-button"><span class="action-icon train-icon">⚔</span><span><b>Train militia</b><small>Recruit 3 guards · 20 food, 15 gold</small></span><span class="action-arrow">›</span></button></div></section>
+        </div>
+      </section>
+      <aside class="right-column">
+        <section class="panel realm-panel"><div class="panel-head"><div><span class="eyebrow">AT A GLANCE</span><h2>Your kingdom</h2></div><button class="dots-button" id="save-button" title="Save game">•••</button></div><div class="realm-stats" id="realm-stats"></div><div class="happiness"><div class="happiness-label"><span>Realm morale</span><b id="morale-value">78%</b></div><div class="meter"><i id="morale-meter"></i></div></div><div class="goal-card"><span class="goal-icon">✧</span><div><b>Your royal decree</b><p id="goal-text">Gather strength and keep Alderfall safe for 10 days.</p></div></div></section>
+        <section class="panel neighbors-panel"><div class="panel-head"><div><span class="eyebrow">BEYOND THE BORDER</span><h2>Neighbor kingdoms</h2></div><span class="neighbor-count">2 REALMS</span></div><div id="neighbor-list" class="neighbor-list"></div><div class="border-note"><span>ⓘ</span><p>Diplomacy can turn rivals into allies. Keep your defenses ready—borders are never quiet for long.</p></div></section>
+        <section class="panel chronicle-panel"><div class="panel-head"><div><span class="eyebrow">NEWS FROM THE REALM</span><h2>Chronicle</h2></div><span class="chronicle-live"><i></i> LIVE</span></div><div id="chronicle" class="chronicle"></div><button class="advance-button" id="advance-button"><span>Advance one day</span><span>→</span></button><div class="auto-turn"><span>Day cycle</span><button id="pause-toggle" class="toggle" role="switch" aria-checked="false"><i></i></button><span id="pause-label">Paused</span></div></section>
+      </aside>
+    </main>
+    <footer class="footer"><span>✦ &nbsp; A small kingdom, a great story.</span><span>ALDERFALL &nbsp;·&nbsp; YEAR 1</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" aria-label="Close">×</button><span class="eyebrow" id="modal-kicker">ROYAL COUNCIL</span><h2 id="modal-title">A message from the court</h2><div id="modal-content"></div><div class="modal-actions" id="modal-actions"></div></section></div>
+  <script src="game.js"></script>
+</body>
+</html>
